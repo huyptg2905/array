@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Từ điển Anh - Việt đơn giản</title>
+</head>
+
+<body>
+
+    <h2>Từ điển Anh - Việt</h2>
+
+    <!-- Form nhập từ cần tìm -->
+    <input type="text" id="wordInput" placeholder="Nhập từ tiếng Anh...">
+    <button onclick="traTu()">Dịch</button>
+
+    <!-- Nơi hiển thị kết quả -->
+    <p id="result"></p>
+
+    <script>
+        // 1. Tạo hai mảng có cùng độ dài và tương ứng vị trí với nhau
+        let englishWords = ["apple", "banana", "book", "computer", "dog", "cat", "school"];
+        let vietnameseWords = ["quả táo", "quả chuối", "quyển sách", "máy tính", "con chó", "con mèo", "trường học"];
+
+        function traTu() {
+            // Lấy giá trị người dùng nhập vào và chuyển thành chữ thường để dễ so sánh
+            let input = document.getElementById("wordInput").value.trim().toLowerCase();
+            let resultElement = document.getElementById("result");
+
+            // Biến đánh dấu vị trí tìm thấy (-1 nghĩa là chưa tìm thấy)
+            let indexFound = -1;
+
+            // 2. Dùng vòng lặp for để duyệt qua mảng tiếng Anh
+            for (let i = 0; i < englishWords.length; i++) {
+                if (englishWords[i] === input) {
+                    indexFound = i; // Lưu lại vị trí tìm thấy
+                    break;          // Dừng vòng lặp ngay khi đã tìm thấy
+                }
+            }
+
+            // 3. Kiểm tra kết quả và hiển thị
+            if (indexFound !== -1) {
+                resultElement.innerText = "Nghĩa tiếng Việt: " + vietnameseWords[indexFound];
+            } else {
+                resultElement.innerText = "Không tìm thấy";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
