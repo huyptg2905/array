@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 5: So sánh hai chuỗi</title>
+</head>
+
+<body>
+    <input type="text" id="strA" placeholder="Nhập chuỗi 1">
+    <input type="text" id="strB" placeholder="Nhập chuỗi 2">
+    <button onclick="soSanhChuoi()">Kiểm tra</button>
+    <p id="output5"></p>
+
+    <script>
+        function soSanhChuoi() {
+            let s1 = document.getElementById("strA").value;
+            let s2 = document.getElementById("strB").value;
+            let isEqual = true;
+
+            if (s1.length !== s2.length) {
+                isEqual = false;
+            } else {
+                for (let i = 0; i < s1.length; i++) {
+                    if (s1[i] !== s2[i]) {
+                        isEqual = false;
+                        break;
+                    }
+                }
+            }
+
+            document.getElementById("output5").innerText = isEqual
+                ? "Hai chuỗi giống nhau"
+                : "Hai chuỗi không giống nhau";
+        }
+    </script>
+</body>
+
+</html>

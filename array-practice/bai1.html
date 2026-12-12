@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 1: Mảng 2 chiều</title>
+</head>
+
+<body>
+    <pre id="output1"></pre>
+
+    <script>
+        let a = [
+            [1, 2, 1, 24],
+            [8, 11, 9, 4],
+            [7, 0, 7, 27],
+            [7, 4, 28, 14],
+            [3, 10, 26, 7]
+        ];
+
+        let text = "";
+        for (let i = 0; i < a.length; i++) {
+            text += `"row ${i}"\n`;
+            for (let j = 0; j < a[i].length; j++) {
+                text += `" ${a[i][j]}"\n`;
+            }
+        }
+
+        document.getElementById("output1").innerText = text;
+    </script>
+</body>
+
+</html>

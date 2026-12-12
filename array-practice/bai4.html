@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 4: Đếm số từ</title>
+</head>
+
+<body>
+    <input type="text" id="strInput4" placeholder="Nhập chuỗi...">
+    <button onclick="demTu()">Đếm từ</button>
+    <p id="output4"></p>
+
+    <script>
+        function demTu() {
+            let str = document.getElementById("strInput4").value.trim();
+            let count = 0;
+
+            if (str.length > 0) {
+                count = 1;
+                for (let i = 0; i < str.length; i++) {
+                    if (str[i] === " " && str[i + 1] !== " ") {
+                        count++;
+                    }
+                }
+            }
+
+            document.getElementById("output4").innerText = "Số từ: " + count;
+        }
+    </script>
+</body>
+
+</html>

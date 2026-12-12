@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 3: Đếm ký tự số</title>
+</head>
+
+<body>
+    <p id="output3"></p>
+
+    <script>
+        let chars = ['a', '1', 'b', '5', '0', 'x', '9', 'z'];
+        let size = chars.length;
+        let digitCount = 0;
+
+        for (let i = 0; i < size; i++) {
+            if (chars[i] >= '0' && chars[i] <= '9') {
+                digitCount++;
+            }
+        }
+
+        document.getElementById("output3").innerText =
+            `Kích thước mảng: ${size} | Số ký tự số (0-9): ${digitCount}`;
+    </script>
+</body>
+
+</html>
