@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 1: Nối mảng thành chuỗi</title>
+</head>
+
+<body>
+    <h3>Bài 1: Nối mảng thành chuỗi</h3>
+    <p id="ketQua1"></p>
+
+    <script>
+        let myColor = ["Red", "Green", "White", "Black"];
+        let result = "";
+
+        for (let i = 0; i < myColor.length; i++) {
+            result += myColor[i];
+            if (i < myColor.length - 1) {
+                result += ",";
+            }
+        }
+
+        document.getElementById("ketQua1").innerText = result;
+    </script>
+</body>
+
+</html>

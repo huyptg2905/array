@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 2: Chèn dấu - giữa hai số chẵn</title>
+</head>
+
+<body>
+    <h3>Bài 2: Chèn dấu "-" giữa hai số chẵn</h3>
+    <input type="text" id="numberInput" placeholder="Nhập chuỗi số, vd: 025468">
+    <button onclick="chenDauGach()">Thực hiện</button>
+    <p id="ketQua2"></p>
+
+    <script>
+        function chenDauGach() {
+            let str = document.getElementById("numberInput").value.trim();
+            let result = "";
+
+            for (let i = 0; i < str.length; i++) {
+                let currentChar = str[i];
+                let nextChar = str[i + 1];
+
+                result += currentChar;
+
+                let isCurrentEven = Number(currentChar) % 2 === 0;
+                let isNextEven = nextChar !== undefined && Number(nextChar) % 2 === 0;
+
+                if (isCurrentEven && isNextEven) {
+                    result += "-";
+                }
+            }
+
+            document.getElementById("ketQua2").innerText = result;
+        }
+    </script>
+</body>
+
+</html>
